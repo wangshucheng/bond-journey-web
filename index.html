@@ -112,7 +112,7 @@ body {
 		<script>
 // COI 自举：静态托管不给 COOP/COEP，就用 Service Worker 补；需刷新一次才生效。
 (function () {
-		if (window.crossOriginIsolated) { try { sessionStorage.removeItem('coi_reloaded'); } catch (e) {} return; }
+		if (window.crossOriginIsolated) return;
 		if (!('serviceWorker' in navigator)) return;
 		try { if (sessionStorage.getItem('coi_reloaded')) return; sessionStorage.setItem('coi_reloaded', '1'); } catch (e) {}
 		navigator.serviceWorker.register('coi-serviceworker.js', { scope: './' })
